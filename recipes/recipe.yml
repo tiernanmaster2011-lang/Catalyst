@@ -13,11 +13,16 @@ image-version: latest # You can pin to a specific version of Fedora as well
 # you can include multiple instances of the same module
 modules:
   - type: rpm-ostree
-  - type: files
     install:
       - fastfetch
       - btop
       - git
+
+  - type: files
+    files:
+      - source: system
+        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+
   - type: default-flatpaks
     configurations:
       - notify: true
