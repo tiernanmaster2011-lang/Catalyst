@@ -21,7 +21,7 @@ modules:
   - type: files
     files:
       - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
+        destination: /
 
   - type: default-flatpaks
     configurations:
@@ -30,10 +30,6 @@ modules:
         install:
           - org.mozilla.firefox
           - com.valvesoftware.Steam
-    files:
-      - source: system
-        destination: / # copies files/system/* (* means everything inside it) into your image's root folder /
-
   - type: dnf
     repos:
       copr:
